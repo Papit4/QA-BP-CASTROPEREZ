@@ -1,0 +1,16 @@
+# Conclusiones Técnicas y Hallazgos del Ejercicio
+
+## Automatización UI (Demoblaze)
+- Arquitectura POM: Se implementó Page Object Model para separar la lógica de las páginas (Home, Product, Cart) de los Step Definitions, facilitando el mantenimiento.
+- Validaciones E2E: El script no solo completa el flujo, sino que valida mediante aserciones (Asserts) que el carrito contenga exactamente 2 productos antes de procesar el pago.
+- Robustez: Se utilizaron esperas explícitas (WebDriverWait) para manejar la asincronía de la página y las alertas nativas de JavaScript.
+
+## Automatización API (PetStore)
+- Karate DSL: Se seleccionó Karate por su capacidad de manejar aserciones complejas de JSON de forma nativa y sin necesidad de código Java adicional para los steps.
+- Manejo de Variables y Captura de Salidas:
+  * Se utilizaron variables dinámicas (System.currentTimeMillis) para garantizar que cada ejecución trabaje con un usuario único, evitando colisiones de datos.
+  * Captura de Salidas: Se capturaron valores de respuesta (como el ID del mensaje POST) mediante la palabra clave 'def' y se reutilizaron en las peticiones GET, PUT y DELETE posteriores.
+- Pruebas CRUD completas: Se validó el ciclo de vida completo del dato, desde su creación hasta su eliminación, asegurando que el servicio responda correctamente a cada método HTTP (POST, GET, PUT, DELETE).
+
+## Conclusión General
+Se logró integrar ambas herramientas en un solo proyecto de Maven (Monorepo), permitiendo una ejecución centralizada y reportes detallados para cada capa de la aplicación, cumpliendo con los estándares de calidad y mantenibilidad solicitados.
