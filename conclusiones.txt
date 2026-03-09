@@ -1,0 +1,15 @@
+# Conclusiones Técnicas y Decisiones de Arquitectura
+
+Durante el desarrollo de este reto técnico para el flujo de compras en Demoblaze, se aplicaron las siguientes buenas prácticas y patrones de diseño orientados a la escalabilidad y el mantenimiento:
+
+1. Patrón Page Object Model (POM):
+Se separó la lógica de interacción con el navegador (Pages) de la lógica de negocio (Steps). Esto garantiza que si la interfaz de Demoblaze cambia en el futuro, solo se deba actualizar la clase Page correspondiente, cumpliendo con el principio de responsabilidad única (Single Responsibility Principle).
+
+2. Sincronización Avanzada (Explicit Waits):
+Dado que Demoblaze es una SPA (Single Page Application) con cargas asíncronas, se descartó por completo el uso de `Thread.sleep()`. En su lugar, se implementó un `BasePage` con `WebDriverWait` (ExpectedConditions) para manejar dinámicamente la aparición de elementos y de las alertas nativas de JavaScript que lanza la plataforma.
+
+3. Enfoque BDD con Cucumber y DataTables:
+Se redactaron los escenarios en lenguaje Gherkin (Inglés) para mantener la legibilidad por parte del equipo de negocio. Además, se hizo uso de `DataTables` para inyectar los datos del formulario de compra (Nombre, Tarjeta, etc.), lo que facilita la creación de pruebas Data-Driven en el futuro.
+
+4. Cobertura de Pruebas (Happy Path y Negative Testing):
+No solo se automatizó el "camino feliz" de agregar productos y comprar, sino que se incluyó una aserción matemática para validar que el carrito contenga exactamente los 2 productos solicitados antes de pagar. Adicionalmente, se agregó un escenario negativo para validar que el sistema bloquea la compra si el formulario está vacío, evidenciando un enfoque preventivo de QA.
